@@ -1,0 +1,7 @@
+project_id = "zqjhnwmueormdduiwvkx"
+
+[functions.analyze-crop]
+verify_jwt = false
+
+[functions.ai-recommendations]
+verify_jwt = false

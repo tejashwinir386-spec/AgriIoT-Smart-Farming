@@ -1,0 +1,490 @@
+.homepage-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  --background: 138 26% 96%;
+  --foreground: 146 36% 13%;
+  --card: 134 26% 99%;
+  --card-foreground: 146 36% 13%;
+  --popover: 134 26% 99%;
+  --popover-foreground: 146 36% 13%;
+  --primary: 146 52% 27%;
+  --primary-foreground: 120 30% 98%;
+  --secondary: 140 30% 88%;
+  --secondary-foreground: 145 42% 18%;
+  --muted: 140 24% 92%;
+  --muted-foreground: 145 20% 34%;
+  --accent: 138 35% 82%;
+  --accent-foreground: 145 42% 17%;
+  --earth: 147 55% 18%;
+  --earth-foreground: 120 30% 98%;
+  --success: 145 42% 30%;
+  --success-foreground: 120 30% 98%;
+  --info: 143 40% 33%;
+  --info-foreground: 120 30% 98%;
+  --border: 140 20% 82%;
+  --input: 140 20% 82%;
+  --ring: 146 52% 27%;
+  --gradient-hero: linear-gradient(135deg, hsl(146 52% 27%), hsl(148 48% 34%), hsl(151 52% 20%));
+  --gradient-card: linear-gradient(160deg, hsl(134 26% 99%), hsl(138 30% 94%));
+  --gradient-sky: linear-gradient(180deg, hsl(138 35% 82%), hsl(146 52% 27%));
+  --gradient-earth: linear-gradient(135deg, hsl(146 52% 27%), hsl(147 55% 18%));
+  --gradient-sunset: linear-gradient(135deg, hsl(142 48% 34%), hsl(147 55% 18%));
+  --hero-accent: 148 45% 28%;
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(ellipse at 10% 12%, hsl(var(--primary) / 0.12), transparent 34rem),
+    radial-gradient(ellipse at 88% 20%, hsl(var(--primary) / 0.07), transparent 30rem),
+    linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted) / 0.72) 52%, hsl(var(--background)) 100%);
+  background-size: auto, auto, 200% 200%;
+  animation: homepage-gradient-drift 32s ease-in-out infinite alternate;
+  --hero-accent: 148 45% 28%;
+}
+
+.dark .homepage-page {
+  --background: 151 38% 7%;
+  --foreground: 132 25% 94%;
+  --card: 149 31% 11%;
+  --card-foreground: 132 25% 94%;
+  --popover: 149 31% 11%;
+  --popover-foreground: 132 25% 94%;
+  --primary: 145 59% 43%;
+  --primary-foreground: 132 28% 98%;
+  --secondary: 147 26% 18%;
+  --secondary-foreground: 132 25% 94%;
+  --muted: 149 23% 16%;
+  --muted-foreground: 130 15% 68%;
+  --accent: 147 24% 22%;
+  --accent-foreground: 132 25% 94%;
+  --earth: 148 46% 16%;
+  --earth-foreground: 132 28% 98%;
+  --success: 145 50% 45%;
+  --success-foreground: 132 28% 98%;
+  --info: 145 45% 43%;
+  --info-foreground: 132 28% 98%;
+  --border: 145 18% 22%;
+  --input: 145 18% 22%;
+  --ring: 145 59% 43%;
+  --gradient-hero: linear-gradient(135deg, hsl(145 59% 43%), hsl(148 52% 31%), hsl(151 38% 13%));
+  --gradient-card: linear-gradient(160deg, hsl(149 31% 13%), hsl(151 38% 8%));
+  --gradient-sky: linear-gradient(180deg, hsl(145 40% 34%), hsl(148 46% 18%));
+  --gradient-earth: linear-gradient(135deg, hsl(145 52% 24%), hsl(151 38% 8%));
+  --gradient-sunset: linear-gradient(135deg, hsl(145 52% 29%), hsl(151 38% 8%));
+  background-image:
+    radial-gradient(ellipse at 10% 12%, hsl(var(--primary) / 0.16), transparent 34rem),
+    radial-gradient(ellipse at 88% 20%, hsl(var(--primary) / 0.08), transparent 30rem),
+    linear-gradient(135deg, hsl(148 28% 7%) 0%, hsl(var(--background)) 52%, hsl(145 24% 10%) 100%);
+  --hero-accent: 145 42% 66%;
+}
+
+.homepage-page::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 5% 34%, hsl(var(--primary) / 0.08), transparent 24rem),
+    radial-gradient(ellipse at 94% 72%, hsl(var(--primary) / 0.07), transparent 28rem);
+  content: "";
+  pointer-events: none;
+}
+
+.homepage-page::after {
+  position: fixed;
+  z-index: -1;
+  top: 16vh;
+  right: -2rem;
+  width: clamp(4rem, 7vw, 6.5rem);
+  height: clamp(6rem, 11vw, 9.5rem);
+  border: 1px solid hsl(var(--primary) / 0.12);
+  border-radius: 0 90% 0 90%;
+  background: linear-gradient(145deg, hsl(var(--primary) / 0.2), hsl(var(--primary) / 0.05));
+  box-shadow: inset 0 0 1.25rem hsl(var(--background) / 0.3);
+  content: "";
+  pointer-events: none;
+  transform-origin: 0 100%;
+  animation: homepage-leaf-sway 18s ease-in-out infinite;
+}
+
+.homepage-page .hero-accent {
+  color: hsl(var(--hero-accent));
+}
+
+.homepage-page .marketing-hero {
+  min-height: min(840px, 100vh);
+  overflow: hidden;
+  padding-bottom: 5rem;
+  background:
+    radial-gradient(ellipse at 75% 30%, hsl(var(--primary) / 0.09), transparent 30rem),
+    transparent;
+}
+
+.marketing-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+}
+
+.marketing-hero-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.marketing-hero-copy h1 {
+  max-width: 46rem;
+  margin: 0;
+  font-size: clamp(3rem, 5.6vw, 5.2rem);
+  letter-spacing: -0.07em;
+  line-height: 1.01;
+}
+
+.marketing-hero-copy > p {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
+
+.marketing-hero-actions {
+  gap: 0.75rem;
+  padding-top: 0.15rem;
+}
+
+.marketing-hero-visual {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 2rem 2rem 2rem 0.8rem;
+  background: hsl(var(--earth));
+  box-shadow: 0 34px 70px -38px hsl(var(--earth) / 0.58);
+  transform: rotate(1.5deg);
+}
+
+.marketing-hero-visual > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+}
+
+.marketing-hero-visual-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, hsl(var(--earth) / 0.05) 20%, hsl(var(--earth) / 0.8) 100%),
+    linear-gradient(90deg, hsl(var(--earth) / 0.14), transparent 70%);
+}
+
+.marketing-visual-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 170px;
+  height: 170px;
+  place-items: center;
+  border: 1px solid hsl(0 0% 100% / 0.4);
+  border-radius: 50%;
+  color: hsl(0 0% 100% / 0.88);
+  background: hsl(255 100% 100% / 0.08);
+  box-shadow: 0 0 0 20px hsl(255 100% 100% / 0.05), 0 0 0 42px hsl(255 100% 100% / 0.035);
+  backdrop-filter: blur(6px);
+  transform: translate(-50%, -50%);
+}
+
+.marketing-visual-caption {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  left: 1.6rem;
+  display: grid;
+  gap: 0.45rem;
+  color: white;
+  transform: rotate(-1.5deg);
+}
+
+.marketing-visual-caption span {
+  color: hsl(145 48% 78%);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.marketing-visual-caption strong {
+  max-width: 23rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.marketing-visual-tag {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid hsl(0 0% 100% / 0.23);
+  border-radius: 999px;
+  padding: 0.6rem 0.85rem;
+  color: white;
+  background: hsl(var(--earth) / 0.42);
+  font-size: 0.7rem;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+}
+
+.marketing-visual-tag .workspace-live-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+}
+
+.marketing-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid hsl(var(--border) / 0.8);
+  margin-top: 2rem;
+  padding: 1.4rem 0 0;
+}
+
+.marketing-hero-stats > div {
+  padding: 0 1rem;
+  border-right: 1px solid hsl(var(--border) / 0.75);
+}
+
+.marketing-hero-stats > div:first-child {
+  padding-left: 0;
+}
+
+.marketing-hero-stats > div:last-child {
+  border-right: 0;
+}
+
+.marketing-scroll-indicator {
+  bottom: 1.5rem;
+  display: grid;
+  opacity: 0.65;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.marketing-scroll-indicator:hover {
+  opacity: 1;
+  transform: translate(-50%, 3px);
+}
+
+.homepage-page .homepage-feature-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 17rem;
+  background-image: var(--gradient-card);
+  text-decoration: none;
+  animation: homepage-card-enter 450ms ease-out both;
+}
+
+.homepage-page .homepage-feature-card:focus-visible,
+.homepage-page .homepage-benefit-link:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 4px;
+}
+
+.homepage-page .homepage-feature-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  color: hsl(var(--primary));
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.homepage-page .homepage-feature-action svg {
+  transition: transform 200ms ease;
+}
+
+.homepage-page .homepage-filter {
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  padding: 0.55rem 1rem;
+  background: hsl(var(--card) / 0.75);
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.homepage-page .homepage-filter:hover {
+  border-color: hsl(var(--primary) / 0.55);
+  color: hsl(var(--primary));
+  transform: translateY(-1px);
+}
+
+.homepage-page .homepage-filter-active,
+.homepage-page .homepage-filter-active:hover {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.homepage-page .homepage-benefit-link {
+  border-radius: 1rem;
+  padding: 0.75rem;
+  margin: -0.75rem;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.homepage-page .homepage-benefit-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.homepage-page .homepage-section {
+  background-image: linear-gradient(135deg, hsl(var(--muted) / 0.86), hsl(var(--background)));
+}
+
+.homepage-page main {
+  animation: homepage-page-enter 280ms ease-out both;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .homepage-page .homepage-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: hsl(var(--primary) / 0.55);
+    box-shadow: 0 18px 34px hsl(var(--primary) / 0.16);
+  }
+
+  .homepage-page .homepage-feature-card:hover .homepage-feature-action svg {
+    transform: translateX(4px);
+  }
+
+  .homepage-page .homepage-benefit-link:hover {
+    background: hsl(var(--primary-foreground) / 0.1);
+    transform: translateX(3px);
+  }
+
+  .homepage-page .homepage-benefit-link:hover .homepage-benefit-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .homepage-page nav a,
+  .homepage-page nav button {
+    transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  }
+}
+
+@keyframes homepage-card-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes homepage-gradient-drift {
+  from { background-position: 0 0, 0 0, 0% 50%; }
+  to { background-position: 0 0, 0 0, 100% 50%; }
+}
+
+@keyframes homepage-leaf-sway {
+  0%, 100% { transform: rotate(-10deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(6deg) translate3d(5px, -7px, 0); }
+}
+
+@keyframes homepage-page-enter {
+  from { opacity: 0.92; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .homepage-page::after {
+    right: -3rem;
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 900px) {
+  .homepage-page .marketing-hero {
+    min-height: 0;
+    padding-top: 7rem;
+    padding-bottom: 5rem;
+  }
+
+  .marketing-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .marketing-hero-copy {
+    padding: 1rem 0 0;
+  }
+
+  .marketing-hero-visual {
+    min-height: clamp(300px, 62vw, 470px);
+    transform: none;
+  }
+
+  .marketing-visual-caption {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .marketing-hero-copy h1 {
+    font-size: clamp(2.6rem, 12vw, 4rem);
+  }
+
+  .marketing-hero-visual {
+    min-height: 310px;
+    border-radius: 1.4rem 1.4rem 1.4rem 0.6rem;
+  }
+
+  .marketing-visual-orbit {
+    width: 120px;
+    height: 120px;
+  }
+
+  .marketing-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0;
+    margin-top: 1.4rem;
+  }
+
+  .marketing-hero-stats > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .marketing-hero-stats > div:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .marketing-hero-stats > div {
+    padding: 0 0.8rem;
+  }
+
+  .marketing-scroll-indicator {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-page,
+  .homepage-page::after,
+  .homepage-page main {
+    animation: none;
+  }
+
+  .homepage-page .homepage-feature-card,
+  .homepage-page button:not(:disabled),
+  .homepage-page nav a,
+  .homepage-page nav button,
+  .homepage-page .homepage-filter,
+  .homepage-page .homepage-benefit-link,
+  .homepage-page .homepage-feature-action svg,
+  .homepage-page .homepage-benefit-arrow {
+    transition: none;
+  }
+}
